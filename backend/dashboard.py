@@ -18,6 +18,12 @@ review_count = st.slider(
     "Number of Reviews", min_value=100, max_value=5000, value=1000, step=100
 )
 df = create_dataframe(int(app_id), review_count)
+if df.empty:
+    st.warning(
+        "No reviews were returned for this App ID. Check the ID or try again later."
+    )
+    st.stop()
+
 cluster_count = st.slider("Number of Topics", min_value=2, max_value=10, value=4)
 topics = extract_topics(df, n_clusters=cluster_count)
 st.subheader("Topic Clusters")
