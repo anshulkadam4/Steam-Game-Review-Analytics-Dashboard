@@ -9,10 +9,11 @@ st.set_page_config(page_title="Steam Review Analytics Dashboard", layout="wide")
 st.title("🎮 Steam Review Analytics Dashboard")
 
 app_id = st.text_input("Steam App ID", "1245620")
-
 if not app_id.isdigit():
     st.warning("Please enter a valid Steam App ID")
     st.stop()
+
+st.subheader(f"Steam App ID: {app_id}")
 review_count = st.slider(
     "Number of Reviews", min_value=100, max_value=5000, value=1000, step=100
 )
